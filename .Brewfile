@@ -147,4 +147,5 @@ flatpak 'org.audacityteam.Audacity', url: flathub if OS.linux?
 flatpak 'org.chromium.Chromium', url: flathub if OS.linux?
 flatpak 'org.libreoffice.LibreOffice', url: flathub if OS.linux?
 flatpak 'org.mozilla.thunderbird_esr', url: flathub if OS.linux? && !Hardware::CPU.arm?
+flatpak 'org.signal.Signal', url: flathub if OS.linux?
 flatpak 'org.videolan.VLC', url: flathub if OS.linux?
