@@ -80,4 +80,5 @@ jobs:
             [ "$(command -v brew)" = "$HOMEBREW_PREFIX/bin/brew" ]
             command -v git
             command -v tmux
+            command -v sdk
           '

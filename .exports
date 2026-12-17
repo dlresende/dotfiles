@@ -61,6 +61,9 @@ export LC_ALL="en_GB.UTF-8";
 # rbenv
 export RBENV_SHELL=bash
 
+# sdkman (the sdkman-cli formula installs into the Homebrew prefix)
+export SDKMAN_DIR="${HOMEBREW_PREFIX}/opt/sdkman-cli/libexec"
+
 # Disable Apple's warning about bash deprecation
 # https://support.apple.com/en-gb/HT208050
 export BASH_SILENCE_DEPRECATION_WARNING=1

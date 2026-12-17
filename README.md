@@ -18,6 +18,7 @@ curl -fsSL https://dotfiles.diegolemos.net/.local/bin/install.sh | bash
    - Runs `brew bundle` using `.Brewfile` to install CLI tools, GUI applications (macOS casks / Linux Flatpaks), and fonts.
    - Installs the container runtime: the Docker Desktop cask on macOS, and rootless Docker on Linux from Docker's apt repository, registered as a systemd user service. Use `start-docker` and `stop-docker` to control the Linux daemon.
    - Installs and activates the latest Ruby via `rbenv`.
+   - Installs SDKMAN (the `sdk` CLI, via the `sdkman-cli` Homebrew formula) for JVM toolchain management.
    - Configures Vim plugins, Tmux TPM plugins, and Git pre-commit hooks.
    - Applies platform-specific system settings (e.g., keyboard shortcuts on macOS, systemd lid-switch behavior on Linux).
 
@@ -28,9 +29,9 @@ curl -fsSL https://dotfiles.diegolemos.net/.local/bin/install.sh | bash
 ```text
 ~
 ├── .bash_profile          # Login shell entry point (sources .bashrc)
-├── .bashrc                # Interactive shell entry point; initializes direnv, Homebrew, and loads dotfiles
+├── .bashrc                # Interactive shell entry point; initializes direnv and SDKMAN, and loads dotfiles
 ├── .path                  # PATH hierarchy: Go, Homebrew, Java, rbenv shims, ~/.local/bin
-├── .exports               # Environment variables (OS, EDITOR, history, prompt, rbenv, Homebrew)
+├── .exports               # Environment variables (OS, EDITOR, history, prompt, rbenv, SDKMAN, Homebrew)
 ├── .aliases               # Common command shortcuts (delete_branches, python3 mappings)
 ├── .functions             # Custom shell functions (e.g., cleanup_branches)
 ├── .completions           # Custom Bash completion scripts
@@ -64,7 +65,8 @@ Dotfiles are loaded by `.bashrc` in the following sequence:
    - **`.exports`**: Sets `$OS` and Homebrew paths, discovers and exports `$JAVA_HOME`, exports editor/locale defaults, and configures history capture via `PROMPT_COMMAND` / `DEBUG` trap.
    - **`.functions`**: Provides utilities such as `cleanup_branches` (safely removes local branches merged into the current branch).
 2. **`.path`**: Uses the variables from `.exports` to add Homebrew and Java binaries to `$PATH`, with `$HOME/.local/bin` and `$HOME/.rbenv/shims` taking precedence.
-3. **`direnv` hook**: Initializes direnv after the shell environment is configured.
+3. **SDKMAN init**: Sources `sdkman-init.sh`, defining the `sdk` command and putting installed candidates on `$PATH`; guarded, so it is skipped until `brew bundle` installs the `sdkman-cli` formula.
+4. **`direnv` hook**: Initializes direnv after the shell environment is configured.
 
 ---
 
