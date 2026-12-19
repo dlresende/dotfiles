@@ -5,6 +5,7 @@ tap 'hashicorp/tap', trusted: true
 tap 'heroku/brew', trusted: true
 tap 'neovim/neovim', trusted: true
 tap 'ovh/tap', trusted: true
+tap 'sdkman/tap', trusted: true
 
 brew 'ack'
 brew 'autoconf'
@@ -92,6 +93,7 @@ brew 'ruby-install'
 brew 'ruff'        # used by coc.nvim (Python lint/format)
 brew 'sbt'
 brew 'scala'
+brew 'sdkman/tap/sdkman-cli' # JVM toolchain manager; .exports points SDKMAN_DIR at its libexec
 brew 'shellcheck' # used by vim in conjunction with bash-language-server
 brew 'solargraph'  # used by coc.nvim (Ruby LSP)
 brew 'telnet' if OS.mac?
@@ -99,6 +101,7 @@ brew 'tig'
 brew 'tmux'
 brew 'tree'
 brew 'typescript'
+brew 'unzip' # required by sdkman when installing candidates
 brew 'universal-ctags', args: ['HEAD'] # requried by vim/tagbar
 brew 'vim'
 brew 'vint'       # vimscript linter, used by `make lint` in vimfiles
@@ -108,6 +111,7 @@ brew 'wget'
 brew 'xsel' if OS.linux? # required by tmux plugin tmux-yank, and VIm
 brew 'yarn' # required by coc.vim
 brew 'ytt'
+brew 'zip' # required by sdkman when installing candidates
 brew 'zlib' if OS.linux? # required by ruby/rbenv
 
 cask '1password' if OS.mac?

@@ -14,6 +14,25 @@ unset file
 # shellcheck source=/dev/null
 source ~/.path
 
+# Enable SDKMAN. Guarded: on a fresh machine the init script only exists
+# once brew bundle has installed the sdkman-cli formula.
+if [[ -s "${SDKMAN_DIR}/bin/sdkman-init.sh" ]]; then
+	# sdkman-init.sh is not nounset-safe (it tests unset SDKMAN_* variables),
+	# and install.sh sources this file under `set -u` - relax nounset while
+	# sourcing it, then restore the previous state.
+	_sdkman_restore_nounset=0
+	if [[ $- == *u* ]]; then
+		_sdkman_restore_nounset=1
+		set +u
+	fi
+	# shellcheck source=/dev/null
+	source "${SDKMAN_DIR}/bin/sdkman-init.sh"
+	if [[ $_sdkman_restore_nounset -eq 1 ]]; then
+		set -u
+	fi
+	unset _sdkman_restore_nounset
+fi
+
 # Enable direnv. Safe to run after loading dotfiles above: .exports's own
 # PROMPT_COMMAND already calls _direnv_hook, and direnv's hook checks for
 # that exact call before appending its own, regardless of order.
